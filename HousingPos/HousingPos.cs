@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dalamud.Plugin;
@@ -57,6 +57,10 @@ namespace HousingPos
         public static ITextureProvider Tex { get; private set; }
         [PluginService]
         public static ICondition Condition { get; private set; }
+        [PluginService]
+        public static IObjectTable ObjectTable { get; private set; }
+        [PluginService]
+        public static IPlayerState PlayerState { get; private set; }
 
         private Localizer _localizer;
 
@@ -67,7 +71,7 @@ namespace HousingPos
 
         public List<HousingItem> HousingItemList = new List<HousingItem>();
         public List<int> PreviewPages = new List<int>();
-        public int PreviewTerritory = 0;
+        public uint PreviewTerritory = 0;
 
         public IntPtr LoadHousingFunc;
         [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
@@ -169,6 +173,27 @@ namespace HousingPos
         }
 
 
+        /// <summary>
+        /// Copies the furniture list captured from the game to the plugin config, provided the preset list is empty.
+        /// </summary>
+        /// <returns>True if the current furniture list was saved, false if there was nothing to save or the preset list was not cleared.</returns>
+        private bool TrySaveCurrentFurnitureList()
+        {
+            if (HousingItemList.Count == 0 || Config.HousingItemList.Count > 0)
+            {
+                return false;
+            }
+
+            Log(String.Format(_localizer.Localize("Load {0} furnitures."), HousingItemList.Count));
+            RefreshFurnitureList(ref HousingItemList);
+            RefreshFurnitureList(ref Config.HousingItemList);
+            Config.HousingItemList = HousingItemList.ToList();
+            Config.HiddenScreenItemHistory = new List<int>();
+            Config.LocationId = (int)ClientState.TerritoryType;
+            Config.Save();
+            return true;
+        }
+
         private void OnConditionChange(ConditionFlag flag, bool value)
         {
             if (flag != ConditionFlag.UsingHousingFunctions)
@@ -183,18 +208,7 @@ namespace HousingPos
                 return;
             }
 
-            if (HousingItemList.Count > 0 && Config.HousingItemList.Count == 0)
-            {
-                Log(String.Format(_localizer.Localize("Load {0} furnitures."), HousingItemList.Count));
-                RefreshFurnitureList(ref HousingItemList);
-                RefreshFurnitureList(ref Config.HousingItemList);
-                Config.HousingItemList = HousingItemList.ToList();
-                Config.HiddenScreenItemHistory = new List<int>();
-                var territoryTypeId = ClientState.TerritoryType;
-                Config.LocationId = territoryTypeId;
-                Config.Save();
-            }
-            else
+            if (!TrySaveCurrentFurnitureList())
             {
                 Log(_localizer.Localize("Please clear the furniture list and re-enter house to load current furniture list."));
             }
@@ -212,18 +226,7 @@ namespace HousingPos
                     this.UIFuncHook.Original(a1, a2, (char)0);
                     return;
                 }
-                if(HousingItemList.Count > 0 && Config.HousingItemList.Count == 0)
-                {
-                    Log(String.Format(_localizer.Localize("Load {0} furnitures."), HousingItemList.Count));
-                    RefreshFurnitureList(ref HousingItemList);
-                    RefreshFurnitureList(ref Config.HousingItemList);
-                    Config.HousingItemList = HousingItemList.ToList();
-                    Config.HiddenScreenItemHistory = new List<int>();
-                    var territoryTypeId = ClientState.TerritoryType;
-                    Config.LocationId = territoryTypeId;
-                    Config.Save();
-                }
-                else
+                if (!TrySaveCurrentFurnitureList())
                 {
                     Log(_localizer.Localize("Please clear the furniture list and re-enter house to load current furniture list."));
                 }
@@ -417,9 +420,21 @@ namespace HousingPos
                         item.Name.ToString()
                     ));
             }
+
+            // The game sends the interior furniture list in pages: index (byte 9) counts from 0 up to
+            // count - 1 (byte 10); byte 11 is 100 for an interior list (0 for outdoor furniture).
+            // Previously the captured list was only saved when UsingHousingFunctions became true, which
+            // requires decoration permission because it is tied to opening the decoration UI. The server
+            // sends the same furniture data to every player entering the house, so save the list as soon
+            // as its last page has been read - no decoration permission needed.
+            if (posArr[11] > 0 && posArr[9] == posArr[10] - 1)
+            {
+                TrySaveCurrentFurnitureList();
+            }
+
             return this.LoadHousingFuncHook.Original(a1, a2);
         }
-        private void TerritoryChanged(ushort e)
+        private void TerritoryChanged(uint e)
         {
             Config.DrawScreen = false;
             Config.Save();
@@ -448,22 +463,6 @@ namespace HousingPos
             var msg = $"[{Name}] {message}";
             PluginLog.Error(detail_message == "" ? msg : detail_message);
             ChatGui.PrintError(msg);
-        }
-        public void OnNetwork(IntPtr dataPtr, ushort opCode, uint sourceActorId, uint targetActorId, NetworkMessageDirection direction)
-        {
-            if (direction == NetworkMessageDirection.ZoneDown)
-            {
-                ushort[] filteredOutOpcodes = new ushort[] { 0x18B, 0x1C5, 0x2B5, 0x36B, 0x206, 0x3A2, 0x145, 0x1E9, 0x36B };
-                byte[] posArr = new byte[2416];
-                Marshal.Copy(dataPtr, posArr, 0, 12);
-                if (BitConverter.ToString(posArr).Replace("-", " ").StartsWith("FF FF FF FF FF FF FF FF"))
-                {
-                    if (filteredOutOpcodes.ToList().IndexOf(opCode) == -1)
-                        Log($"Receive likely yard opcode:0x{opCode:X}");
-                }
-                //if (filteredOutOpcodes.ToList().IndexOf(opCode) == -1)
-                //    Log($"Receive opcode:0x{opCode:X}");
-            }
         }
     }
 

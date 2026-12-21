@@ -13,7 +13,7 @@ Use `/xhouse` in the game to open the config panel.
 
 ## Instructions
 
-Please clear the furniture list before entering the room. The furniture list will be automatically read after opening the `Housing-Indoor Furnishings` page.
+Please clear the furniture list before entering the room. The furniture list is then read automatically when you enter the house (this modified version no longer requires decoration permission, and you do not need to open the `Housing-Indoor Furnishings` page).
 
 BDTH: After enabling it, it will integrate with [BDTHPlugin](https://github.com/LeonBlade/BDTHPlugin). Clicking on the set button will automatically invoke the BDTH placement command.
 
@@ -49,4 +49,4 @@ Cloud Upload / Cloud Download：
 
 - Can I use it to steal others' housing presets?
 
-  No, you can only read the furniture list of the house **which you can decorate**.
+  The original only lets you read the furniture list of a house **which you can decorate**. This modified version drops that check: the current interior furniture layout is read as soon as you enter a house you can visit (indoor furniture only). Please only export or use someone else's layout with the owner's permission.
