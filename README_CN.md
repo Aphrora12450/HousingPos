@@ -13,7 +13,17 @@ HousingPos 是一个可读取并保存FF14房屋家具位置预设的Dalamud插�
 
 ## 安装
 
-本修改版的打包文件请见 [Releases](https://github.com/Aphrora12450/HousingPos/releases)。原版的插件仓库安装方式见[这个页面](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure)。
+### 从插件仓库安装（推荐）
+
+在 Dalamud 的「设置 → 实验性功能 → 自定义插件仓库」中添加以下地址：
+
+`https://raw.githubusercontent.com/Aphrora12450/HousingPos/master/pluginmaster.json`
+
+保存后打开插件安装器，搜索 `HousingPos` 并安装即可。
+
+### 手动安装
+
+也可以从 [Releases](https://github.com/Aphrora12450/HousingPos/releases) 下载 zip，或通过开发者插件位置加载编译输出中的 `HousingPos.dll`。原版的插件仓库安装方式见[这个页面](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure)。
 
 在游戏中使用 `/xhouse` 命令来打开配置面板。
 

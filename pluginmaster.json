@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "Bluefissure, 极光",
+    "Name": "HousingPos",
+    "InternalName": "HousingPos",
+    "Description": "Automatically save/load the positions of housing furnitures.",
+    "Punchline": "A housing tool",
+    "AssemblyVersion": "1.3.2.1",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Aphrora12450/HousingPos",
+    "DownloadLinkInstall": "https://github.com/Aphrora12450/HousingPos/releases/download/v1.3.2.1/HousingPos-v1.3.2.1.zip",
+    "DownloadLinkUpdate": "https://github.com/Aphrora12450/HousingPos/releases/download/v1.3.2.1/HousingPos-v1.3.2.1.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/HousingPos/master/images/icon.png",
+    "Tags": [
+      "bluefissure",
+      "housing"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true
+  }
+]
