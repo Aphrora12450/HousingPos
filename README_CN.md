@@ -1,5 +1,10 @@
 # HousingPos
-[![EN doc](https://img.shields.io/badge/doc-EN-brightgreen)](https://github.com/Bluefissure/HousingPos/blob/master/README.md)
+
+> **本仓库是基于 [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos) 修改的版本。**
+> 原作者：Bluefissure；修改者：极光。
+> 主要改动：适配 Dalamud CN API 15（15.0.4.3 / net10.0）；取消保存室内家具布局时的装修权限限制，进入房屋即可读取当前室内布局。详见 [提交记录](https://github.com/Aphrora12450/HousingPos/commits/master) 与 [Releases](https://github.com/Aphrora12450/HousingPos/releases)。
+
+[![EN doc](https://img.shields.io/badge/doc-EN-brightgreen)](https://github.com/Aphrora12450/HousingPos/blob/master/README.md)
 
 HousingPos 是一个可读取并保存FF14房屋家具位置预设的Dalamud插件。 
 它可以保存当前的房屋家具放置预设并在之后应用他们。
@@ -8,7 +13,7 @@ HousingPos 是一个可读取并保存FF14房屋家具位置预设的Dalamud插�
 
 ## 安装
 
-请转到[这个页面](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure).
+本修改版的打包文件请见 [Releases](https://github.com/Aphrora12450/HousingPos/releases)。原版的插件仓库安装方式见[这个页面](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure)。
 
 在游戏中使用 `/xhouse` 命令来打开配置面板。
 
@@ -51,3 +56,8 @@ BDTH: 启用BDTH后，本插件将与 [BDTHPlugin](https://github.com/LeonBlade/
 - 我可以使用本工具获取别人的家具预设吗?
 
   原版只能读取你 **具有装修权限** 的房屋中的家具。本修改版取消了这一限制：进入房屋后即可读取当前加载的室内家具布局（仍只支持室内家具）。请只在获得房主同意的情况下导出或使用他人的装修方案。
+
+## 致谢
+
+- 原作者：[Bluefissure](https://github.com/Bluefissure)，原始仓库：[Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos)，以及所有为原项目做出贡献的人。
+- 本仓库是基于原仓库的修改版，由 极光 维护。

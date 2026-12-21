@@ -1,5 +1,10 @@
 # HousingPos
-[![CN doc](https://img.shields.io/badge/doc-%E4%B8%AD%E6%96%87-brightgreen)](https://github.com/Bluefissure/HousingPos/blob/master/README_CN.md)
+
+> **本仓库是基于 [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos) 修改的版本。 / This repository is a modified version based on [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos).**
+> Original author: Bluefissure. Modifications by 极光.
+> Main changes: updated for Dalamud CN API 15 (15.0.4.3 / net10.0); removed the decoration-permission requirement for saving the interior furniture layout. See the [commit history](https://github.com/Aphrora12450/HousingPos/commits/master) and [Releases](https://github.com/Aphrora12450/HousingPos/releases).
+
+[![CN doc](https://img.shields.io/badge/doc-%E4%B8%AD%E6%96%87-brightgreen)](https://github.com/Aphrora12450/HousingPos/blob/master/README_CN.md)
 
 HousingPos is a Dalamud plugin that reads and saves FF14 housing furniture position presets. It can save the current housing furniture placement presets and apply them later.
 
@@ -7,7 +12,7 @@ HousingPos is a Dalamud plugin that reads and saves FF14 housing furniture posit
 
 ## Installation
 
-Please refer to [this page](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure).
+Download the packaged build of this modified version from [Releases](https://github.com/Aphrora12450/HousingPos/releases). The original plugin repository page is [here](https://github.com/Bluefissure/DalamudPlugins/tree/Bluefissure).
 
 Use `/xhouse` in the game to open the config panel.
 
@@ -50,3 +55,8 @@ Cloud Upload / Cloud Download：
 - Can I use it to steal others' housing presets?
 
   The original only lets you read the furniture list of a house **which you can decorate**. This modified version drops that check: the current interior furniture layout is read as soon as you enter a house you can visit (indoor furniture only). Please only export or use someone else's layout with the owner's permission.
+
+## Acknowledgements
+
+- Original author: [Bluefissure](https://github.com/Bluefissure), original repository: [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos), and all contributors to the original project.
+- This repository is a modified version of the original project, maintained by 极光.

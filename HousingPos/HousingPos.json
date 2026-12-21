@@ -1,10 +1,10 @@
 {
-    "Author": "Bluefissure",
+    "Author": "Bluefissure, 极光",
     "Name": "HousingPos",
     "Description": "Automatically save/load the positions of housing furnitures.",
     "InternalName": "HousingPos",
     "ApplicableVersion": "any",
-    "RepoUrl": "https://github.com/Bluefissure/HousingPos",
+    "RepoUrl": "https://github.com/Aphrora12450/HousingPos",
     "Tags": ["bluefissure", "housing"],
     "Punchline": "A housing tool"
 }
