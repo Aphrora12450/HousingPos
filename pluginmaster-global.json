@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "Bluefissure, 极光",
+    "Name": "HousingPos—Aurora",
+    "InternalName": "HousingPos",
+    "Description": "自动保存/加载房屋家具的位置布局；支持 MakePlace 一键摆放；全界面汉化。",
+    "Punchline": "房屋装修辅助工具",
+    "AssemblyVersion": "1.3.3.0",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Aphrora12450/HousingPos",
+    "DownloadLinkInstall": "https://github.com/Aphrora12450/HousingPos/releases/download/v1.3.3.0/HousingPos-v1.3.3.0-global.zip",
+    "DownloadLinkUpdate": "https://github.com/Aphrora12450/HousingPos/releases/download/v1.3.3.0/HousingPos-v1.3.3.0-global.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/HousingPos/master/images/icon.png",
+    "Tags": [
+      "bluefissure",
+      "housing"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true
+  }
+]
