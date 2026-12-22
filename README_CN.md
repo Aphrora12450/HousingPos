@@ -2,7 +2,7 @@
 
 > **本仓库是基于 [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos) 修改的版本。**
 > 原作者：Bluefissure；修改者：极光。
-> 主要改动：适配 Dalamud CN API 15（15.0.4.3 / net10.0）；取消保存室内家具布局时的装修权限限制，进入房屋即可读取当前室内布局。详见 [提交记录](https://github.com/Aphrora12450/HousingPos/commits/master) 与 [Releases](https://github.com/Aphrora12450/HousingPos/releases)。
+> 主要改动：适配国服/国际服 Dalamud API 15（15.0.4.3 / net10.0）；取消保存室内家具布局时的装修权限限制；新增 MakePlace 一键快速摆放联动；全界面汉化。详见 [提交记录](https://github.com/Aphrora12450/HousingPos/commits/master) 与 [Releases](https://github.com/Aphrora12450/HousingPos/releases)。
 
 [![EN doc](https://img.shields.io/badge/doc-EN-brightgreen)](https://github.com/Aphrora12450/HousingPos/blob/master/README.md)
 
@@ -32,6 +32,16 @@ HousingPos 是一个可读取并保存FF14房屋家具位置预设的Dalamud插�
 请在进入房间前清空家具列表。之后只要进入房屋，家具列表就会自动完成读取（本修改版不再需要装修权限，也不需要打开 `布置家具` 页面）。
 
 BDTH: 启用BDTH后，本插件将与 [BDTHPlugin](https://github.com/LeonBlade/BDTHPlugin) 整合。点击设置按钮将会自动调用BDTH的放置命令。 
+
+### MakePlace 一键摆放
+
+需要先安装并加载 [MakePlacePlugin](https://github.com/jawslouis/MakePlacePlugin)（本仓库的国服/国际服兼容构建）。
+
+1. 回到自己房屋的室内，在「布置家具」中切换到旋转（Rotate）模式。
+2. 打开 `/xhouse`，勾选 `MakePlace`，点击 `一键摆放（MakePlace）`。
+3. MakePlace 会导入 HousingPos 的当前预设，并一次性快速摆放所有能匹配上的家具。
+
+注意：只会移动房屋里已经摆好的同款家具，不会从背包或仓库取家具；MakePlace 的已选楼层和摆放间隔设置仍然生效。此联动目前只支持 HousingPos 的室内预设。
 
 ### 全屋导入/导出
 

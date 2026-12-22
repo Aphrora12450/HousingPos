@@ -35,6 +35,7 @@ namespace HousingPos.Gui
         {
             _localizer = new Localizer(Config.UILanguage);
             _languageList = new string[] { "en", "zh" };
+            _selectedLanguage = Math.Max(0, Array.IndexOf(_languageList, Config.UILanguage));
         }
 
         protected override void DrawUi()
@@ -127,7 +128,7 @@ namespace HousingPos.Gui
             if (ImGui.Checkbox(_localizer.Localize("Draw on screen"), ref Config.DrawScreen)) Config.Save();
             if (Config.ShowTooltips && ImGui.IsItemHovered())
                 ImGui.SetTooltip(_localizer.Localize("Draw items on screen."));
-            
+
             if (Config.DrawScreen)
             {
                 ImGui.SameLine();
@@ -153,7 +154,22 @@ namespace HousingPos.Gui
                     Config.Save();
                 }
             }
-            ImGui.Text("X:");
+
+            if (ImGui.Checkbox(_localizer.Localize("MakePlace"), ref Config.MakePlace)) Config.Save();
+            if (Config.ShowTooltips && ImGui.IsItemHovered())
+                ImGui.SetTooltip(_localizer.Localize("MakePlace integration: apply the whole preset at once using MakePlace."));
+            if (Config.MakePlace)
+            {
+                ImGui.SameLine();
+                if (ImGui.Button(_localizer.Localize("Apply all (MakePlace)")))
+                {
+                    ApplyPresetWithMakePlace();
+                }
+                if (Config.ShowTooltips && ImGui.IsItemHovered())
+                    ImGui.SetTooltip(_localizer.Localize("Requires MakePlace Plugin, rotate layout mode, and the furniture placed in your house. Placement interval is set in MakePlace."));
+            }
+
+            ImGui.TextUnformatted(_localizer.Localize("X:"));
             ImGui.SameLine();
             ImGui.SetNextItemWidth(100);
             if (ImGui.InputFloat("##placeX", ref Config.PlaceX, 0.01f, 0.1f))
@@ -168,7 +184,7 @@ namespace HousingPos.Gui
             }
             ImGui.SameLine();
             ImGui.SetNextItemWidth(100);
-            ImGui.Text("Y:");
+            ImGui.TextUnformatted(_localizer.Localize("Y:"));
             ImGui.SameLine();
             ImGui.SetNextItemWidth(100);
             if (ImGui.InputFloat("##placeY", ref Config.PlaceY, 0.01f, 0.1f))
@@ -183,7 +199,7 @@ namespace HousingPos.Gui
             }
             ImGui.SameLine();
             ImGui.SetNextItemWidth(100);
-            ImGui.Text("Z:");
+            ImGui.TextUnformatted(_localizer.Localize("Z:"));
             ImGui.SameLine();
             ImGui.SetNextItemWidth(100);
             if (ImGui.InputFloat("##placeZ", ref Config.PlaceZ, 0.01f, 0.1f))
@@ -237,7 +253,7 @@ namespace HousingPos.Gui
                     }
                     catch (Exception e)
                     {
-                        Plugin.LogError($"Error Importing from cloud: {e.Message}", e.ToString());
+                        Plugin.LogError(string.Format(_localizer.Localize("Error Importing from cloud: {0}"), e.Message), e.ToString());
                     }
                 });
             }
@@ -256,7 +272,7 @@ namespace HousingPos.Gui
                     }
                     catch (Exception e)
                     {
-                        Plugin.LogError($"Error Importing from cloud: {e.Message}");
+                        Plugin.LogError(string.Format(_localizer.Localize("Error Importing from cloud: {0}"), e.Message));
                     }
                 });
             }
@@ -314,7 +330,7 @@ namespace HousingPos.Gui
                 }
                 catch (Exception e)
                 {
-                    Plugin.LogError($"Error while exporting all items: {e.Message}");
+                    Plugin.LogError(string.Format(_localizer.Localize("Error while exporting all items: {0}"), e.Message));
                 }
             }
             ImGui.SameLine();
@@ -328,7 +344,7 @@ namespace HousingPos.Gui
                 }
                 catch (Exception e)
                 {
-                    Plugin.LogError($"Error while exporting items: {e.Message}");
+                    Plugin.LogError(string.Format(_localizer.Localize("Error while exporting items: {0}"), e.Message));
                 }
             }
             ImGui.SameLine();
@@ -342,7 +358,7 @@ namespace HousingPos.Gui
                     // to leave the list null and crash every subsequent UI frame.
                     var importedItems = JsonConvert.DeserializeObject<List<HousingItem>>(str);
                     if (importedItems == null)
-                        throw new JsonSerializationException("The clipboard does not contain a housing preset.");
+                        throw new JsonSerializationException(_localizer.Localize("The clipboard does not contain a housing preset."));
                     Plugin.TranslateFurnitureList(ref importedItems);
                     Config.HousingItemList = importedItems;
                     Config.ResetRecord();
@@ -350,7 +366,7 @@ namespace HousingPos.Gui
                 }
                 catch (Exception e)
                 {
-                    Plugin.LogError($"Error while importing items: {e.Message}");
+                    Plugin.LogError(string.Format(_localizer.Localize("Error while importing items: {0}"), e.Message));
                     LoadChocoboSave(str);
                 }
             }
@@ -401,6 +417,45 @@ namespace HousingPos.Gui
                 housingItem.ReCalcChildrenPos();
             Config.Save();
         }
+
+        private void ApplyPresetWithMakePlace()
+        {
+            try
+            {
+                var itemCount = MakePlaceIntegration.CountFurniture(Config.HousingItemList);
+                if (itemCount == 0)
+                {
+                    Plugin.LogError(_localizer.Localize("The furniture list is empty."));
+                    return;
+                }
+
+                var subscriber = HousingPos.Interface.GetIpcSubscriber<string, string>(MakePlaceIntegration.ApplyPresetIpc);
+                if (!subscriber.HasFunction)
+                {
+                    Plugin.LogError(_localizer.Localize("MakePlace is not loaded. Please install and enable MakePlace Plugin first."));
+                    return;
+                }
+
+                var json = MakePlaceIntegration.BuildLayoutJson(Config.HousingItemList);
+                var response = subscriber.InvokeFunc(json) ?? string.Empty;
+                if (response == "OK")
+                {
+                    Plugin.Log(string.Format(_localizer.Localize("Sent {0} furniture items to MakePlace. MakePlace is now applying the layout."), itemCount));
+                }
+                else
+                {
+                    var message = response.StartsWith("ERROR:", StringComparison.Ordinal)
+                        ? response.Substring("ERROR:".Length).Trim()
+                        : response;
+                    Plugin.LogError(string.Format(_localizer.Localize("MakePlace could not apply the preset: {0}"), message));
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.LogError(string.Format(_localizer.Localize("Error while calling MakePlace: {0}"), e.Message), e.ToString());
+            }
+        }
+
         private void DrawRow(int i, HousingItem housingItem, int childIndex = -1)
         {
             ImGui.Text($"{housingItem.X:N3}"); ImGui.NextColumn();
@@ -650,7 +705,7 @@ namespace HousingPos.Gui
                 var chocoboInput = JsonConvert.DeserializeObject<ChocoboInput>(str);
                 if (chocoboInput?.list == null)
                 {
-                    Plugin.LogError("Error while importing chocobo save: the clipboard does not contain a valid preset.");
+                    Plugin.LogError(_localizer.Localize("Error while importing chocobo save: the clipboard does not contain a valid preset."));
                     return false;
                 }
                 var importedItems = new List<HousingItem>();
@@ -678,7 +733,7 @@ namespace HousingPos.Gui
                         var furnitureId = iconToFurniture.ContainsKey(iconIdOrCategoryId) ? (int)iconToFurniture[iconIdOrCategoryId] : -1;
                         if(furnitureId == -1)
                         {
-                            Plugin.Log($"Cannot find iconIdOrCategoryId:{iconIdOrCategoryId}");
+                            Plugin.Log(string.Format(_localizer.Localize("Cannot find iconIdOrCategoryId:{0}"), iconIdOrCategoryId));
                             failed += chocoboItem.count;
                             continue;
                         }
@@ -706,7 +761,7 @@ namespace HousingPos.Gui
             }
             catch (Exception e)
             {
-                Plugin.LogError($"Error while importing chocobo save: {e.Message}", e.ToString());
+                Plugin.LogError(string.Format(_localizer.Localize("Error while importing chocobo save: {0}"), e.Message), e.ToString());
             }
             return false;
         }
@@ -733,7 +788,7 @@ namespace HousingPos.Gui
             if (ImGui.Button(_localizer.Localize("Import") + "##" + uniqueId))
             {
                 Config.LocationId = cloudMap.LocationId;
-                HousingPos.PluginLog.Info("CloudMap Hash: {0}", cloudMap.Hash);
+                HousingPos.PluginLog.Info(_localizer.Localize("CloudMap Hash: {0}"), cloudMap.Hash);
                 if (cloudMap.Hash != "")
                 {
                     Task<string> cloudItems = HttpPost.GetItems(Config.DefaultCloudUri, cloudMap.Hash);
@@ -744,7 +799,7 @@ namespace HousingPos.Gui
                         {
                             var importedItems = JsonConvert.DeserializeObject<List<HousingItem>>(str);
                             if (importedItems == null)
-                                throw new JsonSerializationException("The cloud data does not contain a valid preset.");
+                                throw new JsonSerializationException(_localizer.Localize("The cloud data does not contain a valid preset."));
                             Plugin.TranslateFurnitureList(ref importedItems);
                             Config.HousingItemList = importedItems;
                             Config.ResetRecord();
@@ -752,7 +807,7 @@ namespace HousingPos.Gui
                         }
                         catch (Exception e)
                         {
-                            Plugin.LogError($"Error while importing items: {e.Message}", e.ToString());
+                            Plugin.LogError(string.Format(_localizer.Localize("Error while importing items: {0}"), e.Message), e.ToString());
                             LoadChocoboSave(str);
                         }
                     });
@@ -775,7 +830,7 @@ namespace HousingPos.Gui
                                 }
                                 catch (Exception e)
                                 {
-                                    Plugin.LogError($"Error while translating item#{item.ItemKey}: {e.Message}");
+                                    Plugin.LogError(string.Format(_localizer.Localize("Error while translating item#{0}: {1}"), item.ItemKey, e.Message));
                                 }
                             }
                             Config.ResetRecord();
@@ -783,7 +838,7 @@ namespace HousingPos.Gui
                         }
                         catch (Exception e)
                         {
-                            Plugin.LogError($"Error while importing items: {e.Message}");
+                            Plugin.LogError(string.Format(_localizer.Localize("Error while importing items: {0}"), e.Message));
                             LoadChocoboSave(str);
                         }
                     });
@@ -817,7 +872,7 @@ namespace HousingPos.Gui
         {
             uint buf_size = 255;
             ImGui.SetNextWindowSize(new Vector2(400, 300), ImGuiCond.FirstUseEver);
-            if (ImGui.Begin($"{Plugin.Name} - Upload", ref WindowCanUpload, ImGuiWindowFlags.NoScrollWithMouse))
+            if (ImGui.Begin($"{Plugin.Name} - {_localizer.Localize("Upload")}", ref WindowCanUpload, ImGuiWindowFlags.NoScrollWithMouse))
             {
 
                 if (ImGui.BeginChild("##SettingUpload"))
@@ -928,12 +983,12 @@ namespace HousingPos.Gui
                         Config.Save();
                         if (Config.UploadName.Trim() == "")
                         {
-                            Plugin.LogError($"Error while Postdata: Empty name cannot be uploaded.");
+                            Plugin.LogError(_localizer.Localize("Error while Postdata: Empty name cannot be uploaded."));
                             CanUpload = false;
                         }
                         else if (Config.UploadItems.Count() == 0)
                         {
-                            Plugin.LogError($"Error while Postdata: No items will be uploaded.");
+                            Plugin.LogError(_localizer.Localize("Error while Postdata: No items will be uploaded."));
                             CanUpload = false;
                         }
                         else
@@ -964,7 +1019,7 @@ namespace HousingPos.Gui
                                 {
                                     foreach (var errInner in e.InnerExceptions)
                                     {
-                                        Plugin.LogError($"Error while Postdata: {errInner.Message}", e.ToString()); //this will call ToString() on the inner execption and get you message, stacktrace and you could perhaps drill down further into the inner exception of it if necessary 
+                                        Plugin.LogError(string.Format(_localizer.Localize("Error while Postdata: {0}"), errInner.Message), e.ToString()); //this will call ToString() on the inner execption and get you message, stacktrace and you could perhaps drill down further into the inner exception of it if necessary 
                                     }
                                     CanUpload = true;
                                 }
@@ -979,7 +1034,7 @@ namespace HousingPos.Gui
                         Config.Save();
                         if (Config.UploadItems.Count() == 0)
                         {
-                            Plugin.LogError($"Error while Postdata: No Items Can Be Upload");
+                            Plugin.LogError(_localizer.Localize("Error while Postdata: No Items Can Be Upload"));
                             CanUpload = false;
                         }
                         else
@@ -1012,7 +1067,7 @@ namespace HousingPos.Gui
                                     }
                                     catch (Exception e)
                                     {
-                                        Plugin.LogError($"Error while Postdata: {e.Message}");
+                                        Plugin.LogError(string.Format(_localizer.Localize("Error while Postdata: {0}"), e.Message));
                                         CanUpload = true;
                                     }
                                 });
@@ -1036,7 +1091,7 @@ namespace HousingPos.Gui
         protected override void DrawImportUi()
         {
             ImGui.SetNextWindowSize(new Vector2(520, 430), ImGuiCond.FirstUseEver);
-            if (ImGui.Begin($"{Plugin.Name} - Import", ref WindowCanImport, ImGuiWindowFlags.NoScrollWithMouse))
+            if (ImGui.Begin($"{Plugin.Name} - {_localizer.Localize("Import")}", ref WindowCanImport, ImGuiWindowFlags.NoScrollWithMouse))
             {
                 if (CanImport && ImGui.BeginChild("##ImportCloud"))
                 {

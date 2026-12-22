@@ -10,7 +10,7 @@ namespace HousingPos
     [Serializable]
     public class Configuration : IPluginConfiguration
     {
-        public int Version { get; set; } = 0;
+        public int Version { get; set; } = 1;
 
         public HousingPosLanguage HousingPosLanguage = HousingPosLanguage.Client;
         public bool ShowTooltips = true;
@@ -22,7 +22,7 @@ namespace HousingPos
         public bool PlaceAnywhere = false;
         public bool Grouping = false;
         public bool UseFloatingWindow;
-        public string UILanguage = "en";
+        public string UILanguage = "zh";
         public List<HousingItem> HousingItemList = new List<HousingItem>();
         public string UploadName = "";
         public List<string> Tags = new List<string>();
@@ -39,6 +39,7 @@ namespace HousingPos
         // public string SessionToken = "";
 
         public bool BDTH = false;
+        public bool MakePlace = false;
         public bool SingleExport = false;
         public bool SyncPos = false;
         public int SelectedItemIndex = -1;

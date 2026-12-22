@@ -1,4 +1,4 @@
-﻿using Lumina.Data;
+using Lumina.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,6 +120,40 @@ namespace HousingPos.Gui
             zh.Add("Decorate in preview mode is dangerous!", "预览模式下装修可能会造成危险！");
             zh.Add("Please exit the house and disable preview!", "请退出房屋并关闭预览选项！");
             zh.Add("Previewing {0} furnitures.", "预览了{0}个家具。");
+            zh.Add("MakePlace", "MakePlace");
+            zh.Add("MakePlace integration: apply the whole preset at once using MakePlace.", "MakePlace 联动：调用 MakePlace 一键快速摆放整个预设。");
+            zh.Add("Apply all (MakePlace)", "一键摆放（MakePlace）");
+            zh.Add("Requires MakePlace Plugin, rotate layout mode, and the furniture placed in your house. Placement interval is set in MakePlace.", "需要已加载 MakePlace Plugin、处于旋转布置模式，且屋内已经摆好对应家具。摆放间隔由 MakePlace 的设置决定。");
+            zh.Add("The furniture list is empty.", "家具列表为空。");
+            zh.Add("MakePlace is not loaded. Please install and enable MakePlace Plugin first.", "未检测到 MakePlace Plugin，请先安装并启用它。");
+            zh.Add("Sent {0} furniture items to MakePlace. MakePlace is now applying the layout.", "已将 {0} 件家具发送给 MakePlace，正在一键快速摆放。");
+            zh.Add("MakePlace could not apply the preset: {0}", "MakePlace 无法应用该预设：{0}");
+            zh.Add("BDTH", "BDTH 联动");
+            zh.Add("Tags", "标签");
+            zh.Add("Serverless Api:", "Serverless API：");
+            zh.Add("Exported {0} items to Cloud.", "已将 {0} 件家具导出到云端。");
+            zh.Add("Error Importing from cloud: {0}", "从云端导入时出错：{0}");
+            zh.Add("Error while exporting all items: {0}", "导出全部家具时出错：{0}");
+            zh.Add("Error while exporting items: {0}", "导出家具时出错：{0}");
+            zh.Add("Error while importing items: {0}", "导入家具时出错：{0}");
+            zh.Add("Error while calling MakePlace: {0}", "调用 MakePlace 时出错：{0}");
+            zh.Add("Error while importing chocobo save: the clipboard does not contain a valid preset.", "导入陆行鸟预设时出错：剪贴板中没有有效的预设。");
+            zh.Add("Cannot find iconIdOrCategoryId:{0}", "找不到家具图标ID或分类ID：{0}");
+            zh.Add("Error while importing chocobo save: {0}", "导入陆行鸟预设时出错：{0}");
+            zh.Add("Error while translating item#{0}: {1}", "转换家具 #{0} 时出错：{1}");
+            zh.Add("Error while Postdata: Empty name cannot be uploaded.", "上传失败：名称不能为空。");
+            zh.Add("Error while Postdata: No items will be uploaded.", "上传失败：没有可上传的家具。");
+            zh.Add("Error while Postdata: {0}", "上传失败：{0}");
+            zh.Add("Error while Postdata: No Items Can Be Upload", "上传失败：没有可上传的家具。");
+            zh.Add("The clipboard does not contain a housing preset.", "剪贴板中没有 HousingPos 预设。");
+            zh.Add("The cloud data does not contain a valid preset.", "云端数据中没有有效的预设。");
+            zh.Add("CloudMap Hash: {0}", "云端地图哈希：{0}");
+            zh.Add("X", "X 坐标");
+            zh.Add("Y", "Y 坐标");
+            zh.Add("Z", "Z 坐标");
+            zh.Add("X:", "X 坐标：");
+            zh.Add("Y:", "Y 坐标：");
+            zh.Add("Z:", "Z 坐标：");
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
@@ -22,7 +22,7 @@ namespace HousingPos
 			bool flag2 = !Memory.ReadProcessMemory(Process.GetCurrentProcess().Handle, address, buffer, numBytesToRead, out intPtr);
 			if (flag2)
 			{
-				throw new Exception("ReadProcessMemory failed with win32 error " + Marshal.GetLastWin32Error().ToString());
+				throw new Exception("ReadProcessMemory 失败，Win32 错误码：" + Marshal.GetLastWin32Error().ToString());
 			}
 			return buffer;
 		}
@@ -37,7 +37,7 @@ namespace HousingPos
 			bool flag2 = !Memory.ReadProcessMemory(Process.GetCurrentProcess().Handle, address, buffer, numBytesToRead, out intPtr);
 			if (flag2)
 			{
-				throw new Exception("ReadProcessMemory failed with win32 error " + Marshal.GetLastWin32Error().ToString());
+				throw new Exception("ReadProcessMemory 失败，Win32 错误码：" + Marshal.GetLastWin32Error().ToString());
 			}
 			return buffer;
 		}
@@ -48,7 +48,7 @@ namespace HousingPos
 			bool flag = !Memory.WriteProcessMemory(Process.GetCurrentProcess().Handle, address, bytes, bytes.Length, out intPtr);
 			if (flag)
 			{
-				throw new Exception("WriteProcessMemory failed with win32 error " + Marshal.GetLastWin32Error().ToString());
+				throw new Exception("WriteProcessMemory 失败，Win32 错误码：" + Marshal.GetLastWin32Error().ToString());
 			}
 		}
 	}

@@ -25,7 +25,7 @@ namespace HousingPos
 
     public class HousingPos : IDalamudPlugin
     {
-        public string Name => "HousingPos";
+        public string Name => "HousingPos—Aurora";
         public PluginUi Gui { get; private set; }
         public Configuration Config { get; private set; }
         public OpcodeDefinition Opcode { get; private set; }
@@ -101,6 +101,13 @@ namespace HousingPos
         public HousingPos()
         {
             Config = Interface.GetPluginConfig() as Configuration ?? new Configuration();
+            if (Config.Version < 1)
+            {
+                // Migrate existing installs to the Chinese UI once. Afterwards the language selector
+                // can still be used to switch back to English if desired.
+                Config.Version = 1;
+                Config.UILanguage = "zh";
+            }
             Config.Normalize();
             // Config.Initialize(Interface);
             RefreshFurnitureList(ref Config.HousingItemList);
@@ -112,7 +119,7 @@ namespace HousingPos
 
             CommandManager.AddHandler("/xhouse", new CommandInfo(CommandHandler)
             {
-                HelpMessage = "/xhouse - load housing item list."
+                HelpMessage = "/xhouse - 打开或关闭 HousingPos 窗口。"
             });
             Gui = new PluginUi(this);
             ClientState.TerritoryChanged += TerritoryChanged;

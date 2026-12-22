@@ -2,7 +2,7 @@
 
 > **本仓库是基于 [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos) 修改的版本。 / This repository is a modified version based on [Bluefissure/HousingPos](https://github.com/Bluefissure/HousingPos).**
 > Original author: Bluefissure. Modifications by 极光.
-> Main changes: updated for Dalamud CN API 15 (15.0.4.3 / net10.0); removed the decoration-permission requirement for saving the interior furniture layout. See the [commit history](https://github.com/Aphrora12450/HousingPos/commits/master) and [Releases](https://github.com/Aphrora12450/HousingPos/releases).
+> Main changes: China/global Dalamud API 15 support (15.0.4.3 / net10.0); decoration permission is no longer required to save interior layouts; one-click fast placement via MakePlace; full Chinese localization. See the [commit history](https://github.com/Aphrora12450/HousingPos/commits/master) and [Releases](https://github.com/Aphrora12450/HousingPos/releases).
 
 [![CN doc](https://img.shields.io/badge/doc-%E4%B8%AD%E6%96%87-brightgreen)](https://github.com/Aphrora12450/HousingPos/blob/master/README_CN.md)
 
@@ -31,6 +31,16 @@ Use `/xhouse` in the game to open the config panel.
 Please clear the furniture list before entering the room. The furniture list is then read automatically when you enter the house (this modified version no longer requires decoration permission, and you do not need to open the `Housing-Indoor Furnishings` page).
 
 BDTH: After enabling it, it will integrate with [BDTHPlugin](https://github.com/LeonBlade/BDTHPlugin). Clicking on the set button will automatically invoke the BDTH placement command.
+
+### One-click placement with MakePlace
+
+Requires the [MakePlacePlugin](https://github.com/jawslouis/MakePlacePlugin) (the China/global compatible build) to be installed and loaded.
+
+1. Go inside your own house and switch to Rotate mode in the furnishing menu.
+2. Open `/xhouse`, enable `MakePlace`, then click `Apply all (MakePlace)`.
+3. MakePlace imports the current HousingPos preset and quickly places every furniture item it can match.
+
+Note: MakePlace only moves matching furniture that is already placed in the house; it does not take items from your inventory or storage. MakePlace's selected-floor and placement-interval settings still apply. This integration currently supports HousingPos interior presets only.
 
 ### Import/Export Of The Whole House
 

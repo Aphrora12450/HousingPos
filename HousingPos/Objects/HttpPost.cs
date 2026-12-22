@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -36,7 +36,7 @@ namespace HousingPos.Objects
         public static async Task<string> Post(string Uri, int LocationId, string UploadName, string str, string tags, string Uploader, string UserId, string Md5Salt)
         {
             if (str == null || str == "" || str == "[]")
-                return "You Can't Upload An Empty List.";
+            return "列表为空，无法上传。";
             HttpClient httpClient = new HttpClient();
             var UserHash = GetMD5(UserId, Md5Salt);
             var values = new
@@ -101,7 +101,7 @@ namespace HousingPos.Objects
             httpClient.DefaultRequestHeaders.Add("X-LC-Session", sessionToken);
             if (str == null)
             {
-                return "You Can't Upload An Empty List.";
+            return "列表为空，无法上传。";
             }
             var values = new Dictionary<string, string>
             {
