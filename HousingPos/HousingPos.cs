@@ -101,6 +101,7 @@ namespace HousingPos
         public HousingPos()
         {
             Config = Interface.GetPluginConfig() as Configuration ?? new Configuration();
+            Config.Normalize();
             // Config.Initialize(Interface);
             RefreshFurnitureList(ref Config.HousingItemList);
             Config.Grouping = false;

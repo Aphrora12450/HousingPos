@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Dalamud.Configuration;
 using Dalamud.IoC;
@@ -48,6 +48,37 @@ namespace HousingPos
         public float PlaceRotate = 0;
         public DateTime lastPosPackageTime = DateTime.Now;
         #region Init and Save
+
+        /// <summary>
+        /// Repairs list fields that can be null in a hand-edited or partially written config (for example
+        /// after an older version failed while importing a preset). Called right after the config is loaded.
+        /// </summary>
+        public void Normalize()
+        {
+            HousingItemList ??= new List<HousingItem>();
+            UploadItems ??= new List<HousingItem>();
+            HiddenScreenItemHistory ??= new List<int>();
+            GroupingList ??= new List<int>();
+            Tags ??= new List<string>();
+            TagsSelectList ??= new List<bool>();
+            CloudMap ??= new List<CloudMap>();
+
+            UILanguage ??= "en";
+            UploadName ??= string.Empty;
+            Uploader ??= string.Empty;
+            DefaultCloudUri ??= "https://api.4c43.work/ffxiv";
+            Md5Salt ??= "CSKM153q";
+
+            HousingItemList.RemoveAll(item => item == null);
+            UploadItems.RemoveAll(item => item == null);
+            foreach (var item in HousingItemList)
+                item.EnsureChildren();
+            foreach (var item in UploadItems)
+                item.EnsureChildren();
+
+            while (TagsSelectList.Count < Tags.Count)
+                TagsSelectList.Add(false);
+        }
 
         public void Save()
         {

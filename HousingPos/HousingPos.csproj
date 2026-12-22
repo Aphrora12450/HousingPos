@@ -4,6 +4,16 @@
     <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!--
+      DotNet.ReproducibleBuilds (pulled in by the Dalamud SDK) embeds a PDB in the DLL for Release builds.
+      By default that PDB records the builder's absolute source paths (including the Windows user name).
+      Map the project directory to a neutral path and use deterministic/CI source paths so stack traces
+      keep line numbers without exposing local build-machine paths.
+    -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <PathMap>$(MSBuildProjectDirectory)=/_/HousingPos/</PathMap>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="IndexRange" Version="1.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />

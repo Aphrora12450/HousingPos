@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -21,6 +21,18 @@ namespace HousingPos.Objects
         public float Rotate;
         public string Name;
         public List<HousingItem> children = new List<HousingItem>();
+
+        /// <summary>
+        /// Restores the children list when it is null in a loaded config or imported preset.
+        /// </summary>
+        public void EnsureChildren()
+        {
+            children ??= new List<HousingItem>();
+            children.RemoveAll(child => child == null);
+            foreach (var child in children)
+                child.EnsureChildren();
+        }
+
         // Relative distance to base furniture in spherical coordinate
         // only useful when it's a child of a base item
         // (radial distance, azimuthal angle, polar angle)

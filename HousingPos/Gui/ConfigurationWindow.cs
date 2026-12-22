@@ -337,8 +337,14 @@ namespace HousingPos.Gui
                 string str = ImGui.GetClipboardText();
                 try
                 {
-                    Config.HousingItemList = JsonConvert.DeserializeObject<List<HousingItem>>(str);
-                    Plugin.TranslateFurnitureList(ref Config.HousingItemList);
+                    // Deserialize into a local first: an empty/unrelated clipboard makes DeserializeObject
+                    // return null (or throw), and assigning that directly to Config.HousingItemList used
+                    // to leave the list null and crash every subsequent UI frame.
+                    var importedItems = JsonConvert.DeserializeObject<List<HousingItem>>(str);
+                    if (importedItems == null)
+                        throw new JsonSerializationException("The clipboard does not contain a housing preset.");
+                    Plugin.TranslateFurnitureList(ref importedItems);
+                    Config.HousingItemList = importedItems;
                     Config.ResetRecord();
                     Plugin.Log(String.Format(_localizer.Localize("Imported {0} items from your clipboard."), Config.HousingItemList.Count));
                 }
@@ -463,6 +469,9 @@ namespace HousingPos.Gui
         }
         private void DrawItemList()
         {
+            if (Config.HousingItemList == null)
+                Config.HousingItemList = new List<HousingItem>();
+
             // name, x, t, z, r, color, set
             int columns = 6;
             if (Config.BDTH) columns += 1;
@@ -638,8 +647,13 @@ namespace HousingPos.Gui
         {
             try
             {
-                Config.HousingItemList.Clear();
                 var chocoboInput = JsonConvert.DeserializeObject<ChocoboInput>(str);
+                if (chocoboInput?.list == null)
+                {
+                    Plugin.LogError("Error while importing chocobo save: the clipboard does not contain a valid preset.");
+                    return false;
+                }
+                var importedItems = new List<HousingItem>();
                 int failed = 0;
                 int successed = 0;
                 if (iconToFurniture.Count == 0)
@@ -680,12 +694,13 @@ namespace HousingPos.Gui
                         var rotation = oldSave ? (float)(Math.Asin(chocoboItem.Rotation[i]) * 2) : chocoboItem.Rotation[i];
                         if (float.IsNaN(rotation))
                             rotation = 0;
-                        Config.HousingItemList.Add(new HousingItem(
+                        importedItems.Add(new HousingItem(
                             furniture.Value.RowId, furniture.Value.ModelKey, item.RowId, 0, x, y, z, rotation, item.Name.ToString()));
                         successed++;
                     }
-                    Config.ResetRecord();
                 }
+                Config.HousingItemList = importedItems;
+                Config.ResetRecord();
                 Plugin.Log(String.Format(_localizer.Localize("Imported {0} chocobo items from your clipboard, {1} failed."), successed, failed));
                 return true;
             }
@@ -727,8 +742,11 @@ namespace HousingPos.Gui
                         //Plugin.Log(str);
                         try
                         {
-                            Config.HousingItemList = JsonConvert.DeserializeObject<List<HousingItem>>(str);
-                            Plugin.TranslateFurnitureList(ref Config.HousingItemList);
+                            var importedItems = JsonConvert.DeserializeObject<List<HousingItem>>(str);
+                            if (importedItems == null)
+                                throw new JsonSerializationException("The cloud data does not contain a valid preset.");
+                            Plugin.TranslateFurnitureList(ref importedItems);
+                            Config.HousingItemList = importedItems;
                             Config.ResetRecord();
                             Plugin.Log(String.Format(_localizer.Localize("Imported {0} items from Cloud."), Config.HousingItemList.Count));
                         }
