@@ -16,9 +16,9 @@ HousingPos is a Dalamud plugin that reads and saves FF14 housing furniture posit
 
 Add the following URL in Dalamud's "Settings → Experimental → Custom Plugin Repositories":
 
-`https://raw.githubusercontent.com/Aphrora12450/HousingPos/master/pluginmaster.json` (China build)
+`https://raw.githubusercontent.com/Aphrora12450/Aurora/main/pluginmaster.json` (China build)
 
-For the global client use: `https://raw.githubusercontent.com/Aphrora12450/HousingPos/master/pluginmaster-global.json`
+For the global client use: `https://raw.githubusercontent.com/Aphrora12450/Aurora-Global/main/pluginmaster.json`
 
 Then open the plugin installer, search for `HousingPos` and install it.
 
